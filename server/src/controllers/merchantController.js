@@ -1,4 +1,5 @@
 import Merchant from "../models/Merchant.js";
+import Payment from "../models/Payment.js";
 
 const pick = ({ name, phone, businessType, location } = {}) =>
   ({ name, phone, businessType, location });
@@ -21,5 +22,8 @@ export const update = async (req, res) =>
     runValidators: true,
   }));
 
-export const remove = async (req, res) =>
-  send(res, await Merchant.findByIdAndDelete(req.params.id));
+export const remove = async (req, res) => {
+  const merchant = await Merchant.findByIdAndDelete(req.params.id);
+  if (merchant) await Payment.deleteMany({ merchantId: merchant._id });
+  send(res, merchant);
+};
