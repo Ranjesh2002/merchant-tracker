@@ -1,31 +1,42 @@
 # Merchant Payment Tracker
 
-## Problem
-Many small merchants have no bank credit history, so it is hard to judge
-whether they pay reliably. Their bill payments can show this.
-
-## User
-A loan or field officer assessing merchants.
+## Description
+Many small merchants have no bank credit history. This app lets a field
+officer record their bill payments and see a simple on-time score.
 
 ## Features
-1. Add, view, edit and delete merchants
-2. Record a merchant's bill payments
-3. View a score based on on-time payments
+- Add, view, edit and delete merchants
+- Add, delete and mark bill payments as paid
+- Score based on on-time payments
 
-## Data models
-Merchant: name (required), phone (required), businessType, location
-Payment: merchantId (required), billType, amount (required),
-         dueDate (required), paidDate (empty if unpaid)
+## Technologies
+MongoDB Atlas, Express 5, Mongoose, React (Vite), Node.js
+
+## Architecture
+React → routes → controllers → Mongoose models → MongoDB.
+The score logic is in `server/src/services/`.
+
+## Setup and run
+Create `server/.env` with `MONGO_URI=<your connection string>` and `PORT=5000`.
+
+    cd server && npm install && npm run dev
+    cd client && npm install && npm run dev   # second terminal
+
+Open http://localhost:5173. Run tests with `cd server && npm test`.
 
 ## Score
-score = on-time payments / counted payments × 100
-- Counted: paid bills, plus unpaid bills past their due date
-- On time: paid on or before the due date
-- No counted payments: "No score yet"
+On-time payments / counted payments × 100. Counted means paid, or unpaid
+and past due. With nothing counted, there is no score.
 
-## API routes
-GET, POST          /api/merchants
-GET, PUT, DELETE   /api/merchants/:id
-GET, POST          /api/merchants/:id/payments
-PUT, DELETE        /api/payments/:id
-GET                /api/merchants/:id/score
+## Screenshot
+![App](docs/screenshot.png)
+
+## AI development experience
+I used CodeZero (with Copilot CLI) for review, and another AI assistant
+(Claude) for guidance and much of the code. I ran and tested the app.
+See AI_LOG.md for the CodeZero tasks.
+
+## Known limitations
+- No authentication, and CORS is open
+- Overdue status uses UTC days, not Nepal time
+- Deleting a merchant and its payments is not a transaction
