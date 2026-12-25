@@ -14,3 +14,9 @@
 - How I verified: <your curl result>
 - What I changed or rejected: added date validation; left timezone handling as a limitation
 - Outcome: <what happened>
+## 3. Frontend review
+- Asked: review MerchantDetail.jsx for bugs without changing files
+- CodeZero suggested: a slow Add payment request can create duplicates (plus two other issues)
+- How I verified: with the fix applied, pressed Enter 3 times on a 3G-throttled network
+- What I changed or rejected: disabled the button while saving; did not address the other two issues
+- Outcome: one POST and one row. I did not reproduce the duplicate before the fix

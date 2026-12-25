@@ -9,6 +9,7 @@ export default function MerchantDetail({ merchant, run, onChange }) {
   const [payments, setPayments] = useState([]);
   const [result, setResult] = useState(null);
   const [form, setForm] = useState(blank);
+  const [saving, setSaving] = useState(false);
   const path = `/merchants/${merchant._id}`;
 
   const load = useCallback(async () => {
@@ -23,7 +24,9 @@ export default function MerchantDetail({ merchant, run, onChange }) {
 
   async function addPayment(e) {
     e.preventDefault();
+    setSaving(true);
     if (await act(() => api(`${path}/payments`, "POST", form))) setForm(blank);
+    setSaving(false);
   }
 
   const field = (key, type, text) => (
@@ -56,7 +59,7 @@ export default function MerchantDetail({ merchant, run, onChange }) {
         {field("amount", "number", "Amount")}
         {field("dueDate", "date", "Due date")}
         {field("paidDate", "date", "Paid date (optional)")}
-        <button>Add payment</button>
+        <button disabled={saving}>{saving ? "Saving…" : "Add payment"}</button>
       </form>
 
       {payments.length === 0 && <p>No payments yet.</p>}

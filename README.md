@@ -36,6 +36,11 @@ I used CodeZero (with Copilot CLI) for review, and another AI assistant
 (Claude) for guidance and much of the code. I ran and tested the app.
 See AI_LOG.md for the CodeZero tasks.
 
+CodeZero tasks:
+1. Understanding the backend: confirmed partial updates with curl.
+2. Score edge cases: found and fixed future paid dates.
+3. Frontend review: added a guard against duplicate payment submission.
+
 ## Known limitations
 - No authentication, and CORS is open
 - Overdue status uses UTC days, not Nepal time
